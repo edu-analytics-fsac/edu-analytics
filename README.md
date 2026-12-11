@@ -38,6 +38,7 @@ PYTHONPATH=src python -c "from html_report import generate_html_report; open('ra
 - ranking : classement des étudiants par moyenne, ex aequo gérés (RedaAgouzoul)
 - distribution-stats : moyenne, médiane, écart-type, quartiles (Simo069)
 - html-report : génération d'un rapport HTML (Oussama-Inchallah)
+- pass-rate : taux de réussite des étudiants, arrondi à 2 décimales (Équipe E6 - abderrahmanekheir)
 <!-- une ligne par fonctionnalité : nom, auteur -->
 
 ## Données
@@ -45,4 +46,3 @@ PYTHONPATH=src python -c "from html_report import generate_html_report; open('ra
 Les jeux de données complets ne sont pas versionnés. Un échantillon destiné aux tests est disponible dans `data/sample/students.csv`.
 
 Le fichier CSV attendu contient au minimum les colonnes `student_id`, `course` et `grade`.
-- pass-rate : calcul du taux de réussite des étudiants (notes >= 10/20), avec arrondi à 2 décimales 
