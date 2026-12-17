@@ -10,7 +10,8 @@ def distribution_stats(
     """Calcule les statistiques de distribution d'une colonne de notes.
 
     Calcule la moyenne, la médiane, l'écart-type, les quartiles Q1 et Q3,
-    ainsi que le minimum, le maximum et l'effectif.
+    ainsi que le minimum, le maximum et l'effectif. Les valeurs non numériques,
+    manquantes, infinies ou hors de l'intervalle [0, 20] sont ignorées.
 
     Args:
         data: DataFrame ou Series pandas contenant les notes.
@@ -46,7 +47,8 @@ def distribution_stats(
         serie = data
         target_col = "grade"
 
-    grades = pd.to_numeric(serie, errors="coerce").dropna()
+    grades = pd.to_numeric(serie, errors="coerce")
+    grades = grades[grades.between(0, 20)].dropna()
     if grades.empty:
         raise ValueError(f"La colonne '{target_col}' est vide ou ne contient aucune note valide.")
 
