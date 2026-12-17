@@ -96,3 +96,25 @@ def test_distribution_stats_empty_grade_column():
     with pytest.raises(ValueError, match="vide|valide"):
         distribution_stats(df_invalid)
 
+
+def test_distribution_stats_ignores_out_of_range_grades():
+    """Vérifie que les notes hors [0, 20] et infinies sont ignorées."""
+    df = pd.DataFrame({
+        "grade": [-5.0, 10.0, 14.0, 25.0, float("inf"), float("-inf"), None, "abc"]
+    })
+    stats = distribution_stats(df)
+
+    assert stats["count"] == 2
+    assert stats["mean"] == 12.0
+    assert stats["median"] == 12.0
+    assert stats["min"] == 10.0
+    assert stats["max"] == 14.0
+
+
+def test_distribution_stats_only_out_of_range_raises():
+    """Vérifie qu'une ValueError est levée si toutes les notes sont hors [0, 20]."""
+    df = pd.DataFrame({"grade": [-1.0, 20.5, float("inf")]})
+    with pytest.raises(ValueError, match="vide|valide"):
+        distribution_stats(df)
+
+
