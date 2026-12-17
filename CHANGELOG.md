@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1]
+
+### Fixed
+
+- `distribution_stats` ignore désormais les notes non numériques, manquantes, infinies ou hors de l'intervalle [0, 20].
+- Ajout d'un test de non-régression couvrant les notes hors barème et infinies (`tests/test_distribution_stats.py`).
+
 ## [1.0.0]
 
 ### Added
