@@ -2,6 +2,17 @@
 
 Analyse des résultats étudiants : import CSV, qualité des données, moyennes, classement, statistiques de distribution, rapport HTML.
 
+## Prérequis
+
+| Outil | Version minimale | Vérification |
+|---|---|---|
+| Docker Engine | 24.0 | `docker --version` |
+| Docker Compose | v2 (plugin `docker compose`) | `docker compose version` |
+| Docker Buildx | v0.12 | `docker buildx version` |
+| kubectl | 1.29 | `kubectl version --client` |
+| Python | 3.12 | `python3 --version` |
+
+
 ## Installation
 
 ```bash
